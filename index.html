@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101812">
+  <meta name="description" content="Oficjalna aplikacja wydarzeń Cekowskiej Grupy Poszukiwawczej Leszy.">
+  <title>LESZY EVENT</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LESZY EVENT – strona główna">
+      <span class="brand-mark">ᛉ</span>
+      <span><strong>LESZY</strong><small>EVENT</small></span>
+    </a>
+    <button id="installBtn" class="outline small hidden">Zainstaluj</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CEKOWSKA GRUPA POSZUKIWAWCZA</div>
+      <h1>Witaj w<br><em>LESZY EVENT</em></h1>
+      <p>Wydarzenia, spotkania i wspólne odkrywanie historii.</p>
+      <a class="primary" href="#events">Zobacz wydarzenia <span>↘</span></a>
+      <div class="hero-rune">ᛉ</div>
+    </section>
+
+    <nav class="tabs" aria-label="Nawigacja">
+      <a href="#events">Wydarzenia</a>
+      <a href="#about">O aplikacji</a>
+      <a href="#sponsors">Partnerzy</a>
+    </nav>
+
+    <section id="events" class="section">
+      <div class="section-heading">
+        <div><div class="eyebrow">BĄDŹ NA BIEŻĄCO</div><h2>Nadchodzące wydarzenia</h2></div>
+        <span class="count" id="eventCount">2</span>
+      </div>
+      <div id="eventList" class="event-grid"></div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="eyebrow">NASZA SPOŁECZNOŚĆ</div>
+      <h2>Jedna pasja.<br>Jedna społeczność.</h2>
+      <p>LESZY EVENT to miejsce, w którym znajdziesz informacje o zlotach, spotkaniach i wydarzeniach organizowanych przez Cekowską Grupę Poszukiwawczą „Leszy”.</p>
+    </section>
+
+    <section id="sponsors" class="section">
+      <div class="eyebrow">WSPÓŁTWORZĄ Z NAMI</div>
+      <h2>Partnerzy i sponsorzy</h2>
+      <div class="sponsor-list">
+        <span>GREEN CAMO <small>Sponsor główny</small></span>
+        <span>NOKTA <small>Sponsor główny</small></span>
+        <span>MINELAB <small>Partner</small></span>
+        <span>GROSik TV <small>Partner</small></span>
+      </div>
+      <p class="muted note">Lista demonstracyjna – przed publikacją potwierdź aktualną listę partnerów i zasady użycia ich znaków.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark">ᛉ</span><span><strong>LESZY</strong><small>EVENT</small></span></div>
+    <p>© Cekowska Grupa Poszukiwawcza „Leszy”</p>
+    <p class="muted">Wersja demonstracyjna 0.1</p>
+  </footer>
+
+  <dialog id="eventDialog">
+    <button class="close" id="closeDialog" aria-label="Zamknij">×</button>
+    <div class="eyebrow">SZCZEGÓŁY WYDARZENIA</div>
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogDate" class="event-meta"></p>
+    <p id="dialogPlace" class="event-meta"></p>
+    <p id="dialogDescription"></p>
+    <form id="registrationForm">
+      <h3>Zapisz się</h3>
+      <label>Imię i nazwisko<input name="name" required maxlength="100" autocomplete="name" placeholder="Jan Kowalski"></label>
+      <label>Adres e-mail<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="jan@email.pl"></label>
+      <label>Telefon (opcjonalnie)<input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Numer telefonu"></label>
+      <label class="consent"><input name="consent" type="checkbox" required> Potwierdzam, że zapoznałem/am się z informacją o przetwarzaniu danych i zgadzam się na kontakt w sprawie tego wydarzenia.</label>
+      <button class="primary full" type="submit">Wyślij zgłoszenie</button>
+      <p class="muted tiny">W tej wersji zgłoszenie zapisuje się wyłącznie w tej przeglądarce. Nie jest wysyłane do organizatora.</p>
+    </form>
+    <div id="formMessage" class="message" role="status"></div>
+  </dialog>
+
+  <section id="admin" class="admin section">
+    <div class="eyebrow">STREFA ORGANIZATORA</div>
+    <h2>Panel demonstracyjny</h2>
+    <p class="muted">Podgląd zgłoszeń zapisanych lokalnie na tym urządzeniu.</p>
+    <button id="adminToggle" class="outline">Pokaż zgłoszenia</button>
+    <div id="adminData" class="admin-data hidden"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "LESZY EVENT",
+  "short_name": "LESZY EVENT",
+  "description": "Oficjalna aplikacja wydarzeń Cekowskiej Grupy Poszukiwawczej Leszy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d130f",
+  "theme_color": "#101812",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
